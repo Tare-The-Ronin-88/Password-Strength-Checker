@@ -1,3 +1,6 @@
+##LEGAL AND ETHICAL USE##
+This tool is intended for learning and personal password security awareness. Do not use it to collect, store or expose the passwords of others.
+
 PassGuard – Python Password Strength Checker
 Project Overview
 PassGuard is a beginner-friendly Python cybersecurity project that evaluates password strength using a set of basic password security rules.
