@@ -7,7 +7,7 @@ PassGuard is a beginner-friendly Python cybersecurity project that evaluates pas
 
 The program checks password length, lowercase letters, uppercase letters, numbers and special characters. It calculates a score, classifies the password and provides recommendations for improvement.
 
-Project Objectives
+Project Objectives:
 Understand basic password security principles.
 Practise Python functions and conditional statements.
 Learn string validation and password scoring.
