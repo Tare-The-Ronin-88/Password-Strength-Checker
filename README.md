@@ -83,5 +83,4 @@ This scoring system is a basic educational estimator and does not guarantee pass
 Learning Outcomes
 Through this project, I practised Python programming, password validation, secure input handling, conditional logic, functions and basic cybersecurity concepts.
 
-Author
-Cybersecurity learner building a foundation in cybersecurity through hands-on practice.
+Author: Wonzu Moses a cybersecurity learner building a foundation in cybersecurity through hands-on practice.
