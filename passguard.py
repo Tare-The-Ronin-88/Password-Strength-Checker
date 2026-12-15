@@ -1,4 +1,8 @@
+
+import math
 import getpass
+from pathlib import Path
+import re
 
 def check_length(pw):
     if len(pw) >= 12:
@@ -24,15 +28,31 @@ def has_special_character(pw):
 
 def calculate_score(pw):
     score = check_length(pw)
+
     if has_uppercase(pw):
         score += 1
+
     if has_lowercase(pw):
         score += 1
+
     if has_digit(pw):
         score += 1
+
     if has_special_character(pw):
         score += 1
-    return score
+
+    # Penalise common passwords
+    if is_common_password(pw):
+        score -= 2
+
+    # Penalise predictable patterns
+    patterns = detect_patterns(pw)
+    score -= len(patterns)
+
+    # Keep score between 0 and 6 
+    return max(0, min(score, 6))
+
+
 
 def evaluate_password_strength(pw):
     score = calculate_score(pw)
@@ -58,11 +78,72 @@ def give_tips(pw):
             tips.append("Add at least one special character.")
         return tips
 
+def estimate_entropy(pw):
+    pool_size = 0
+    if any(c.islower() for c in pw):
+        pool_size += 26
+    if any(c.isupper() for c in pw):
+        pool_size += 26
+    if any(c.isdigit() for c in pw):
+        pool_size += 10
+    if any(c in "!@#$%^&*()-+" for c in pw):
+        pool_size += 11
+
+    entropy = len(pw) * math.log2(pool_size)
+
+    return round(entropy, 2)
+
+def is_common_password(pw):
+    common_file_path = Path(__file__).with_name("common.txt")
+    if not common_file_path.exists():
+        return False
+
+    # Normalize the password
+    normalized_pw = re.sub(r"[^a-z0-9]", "", pw.lower())
+
+    with open(common_file_path, "r", encoding="utf-8") as f:
+        common_passwords = [
+            re.sub(r"[^a-z0-9]", "", line.strip().lower())
+            for line in f
+            if line.strip()
+        ]
+
+    return normalized_pw in common_passwords
+
+
+
+def detect_patterns(pw):
+    patterns = []
+    password = pw.lower()
+
+    # Check for keyboard sequences
+    keyboard_sequences = [
+        r"qwerty",
+        r"asdf",
+        r"zxcv"
+        r"1234",
+        r"abcd"
+    ]
+    for sequence in keyboard_sequences:
+        if sequence in password:
+            patterns.append("Keyboard sequence detected")
+
+    # Check for repeated characters
+    if re.search(r"(.)\1{2,}", password):
+        patterns.append("Repeated characters detected")
+
+    # Check years between 1900 and 2099
+    if re.search(r"(19|20)\d{2}", password):
+        patterns.append("Year pattern detected")
+ 
+    return patterns
+
 #Main program
 
 def main():
     password = getpass.getpass("Enter your test password: ")
     print("Password strength:", evaluate_password_strength(password))
+    print("Password Entropy:", estimate_entropy(password), "bits")
     print("Password Score:", calculate_score(password), "/ 6")
     tips = give_tips(password)
     if tips:
