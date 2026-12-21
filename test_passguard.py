@@ -6,7 +6,9 @@ has_special_character,
 estimate_entropy,
 is_common_password,
 detect_patterns,
-calculate_score
+calculate_score,
+split_hash,
+check_password_breach
 )
 
 
@@ -44,3 +46,6 @@ def test_score_range():
 
 def test_common_password_with_symbols():
     assert is_common_password("Password2024!") is True
+
+
+

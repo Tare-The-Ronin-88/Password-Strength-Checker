@@ -3,6 +3,40 @@ import math
 import getpass
 from pathlib import Path
 import re
+import hashlib
+import requests
+
+
+
+def hash_password(pw):
+    """Convert a password into an uppercase SHA-1 hash."""
+    password_hash = hashlib.sha1(pw.encode("utf-8")).hexdigest().upper()
+    return password_hash
+
+def split_hash(hashed_pw):
+    """Split a SHA-1 hash into a prefix and suffix."""
+    prefix = hashed_pw[:5]
+    suffix = hashed_pw[5:]
+    return prefix, suffix
+
+def get_pwned_password_range(prefix):
+    """Retrieve matching password hash suffixes from HIBP.""" 
+    url = f"https://api.pwnedpasswords.com/range/{prefix}"
+    headers = {"User-Agent": "Password Strength Checker", "Add-Padding": "true"}
+    response = requests.get(url, headers=headers,timeout=10)
+    response.raise_for_status()
+    return response.status_code, response.text
+
+
+def check_password_breach(prefix, suffix):
+    """Check if a password has been breached using HIBP."""
+    status_code, response_text = get_pwned_password_range(prefix)
+    for line in response_text.splitlines():
+        hash_suffix, count = line.split(":", 1)
+        if hash_suffix == suffix.upper():
+            return int(count)
+    return 0
+
 
 def check_length(pw):
     if len(pw) >= 12:
@@ -153,14 +187,13 @@ def main():
     else:
         print("You have a strong password!")
 
+
+
+
+
 if __name__ == "__main__":
     main()
-
-
-
-
-
-
+ 
 
 #Testing the functions
 #print(check_length("PassGuard789!"))
