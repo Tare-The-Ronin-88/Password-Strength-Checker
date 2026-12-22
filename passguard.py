@@ -20,12 +20,36 @@ def split_hash(hashed_pw):
     return prefix, suffix
 
 def get_pwned_password_range(prefix):
-    """Retrieve matching password hash suffixes from HIBP.""" 
+    """Retrieve matching password hash suffixes from HIBP."""
+
     url = f"https://api.pwnedpasswords.com/range/{prefix}"
-    headers = {"User-Agent": "Password Strength Checker", "Add-Padding": "true"}
-    response = requests.get(url, headers=headers,timeout=10)
-    response.raise_for_status()
-    return response.status_code, response.text
+
+    headers = {
+"User-Agent": "Password Strength Checker",
+"Add-Padding": "true"
+}
+
+    try:
+        response = requests.get(
+url,
+headers=headers,
+timeout=10
+)
+
+        response.raise_for_status()
+
+        return response.status_code, response.text
+
+    except requests.exceptions.ConnectionError:
+        return None, "Unable to connect. Check your internet connection."
+
+    except requests.exceptions.Timeout:
+        return None, "Request timed out. Please try again."
+
+    except requests.exceptions.RequestException:
+        return None, "Password breach service is currently unavailable."
+
+
 
 
 def check_password_breach(prefix, suffix):
