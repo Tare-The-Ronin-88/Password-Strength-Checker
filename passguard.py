@@ -55,6 +55,11 @@ timeout=10
 def check_password_breach(prefix, suffix):
     """Check if a password has been breached using HIBP."""
     status_code, response_text = get_pwned_password_range(prefix)
+
+    # Handle unavaible API or internet connection
+    if status_code != 200 or not response_text:
+        return None
+    
     for line in response_text.splitlines():
         hash_suffix, count = line.split(":", 1)
         if hash_suffix == suffix.upper():
@@ -146,7 +151,6 @@ def estimate_entropy(pw):
         pool_size += 10
     if any(c in "!@#$%^&*()-+" for c in pw):
         pool_size += 11
-
     entropy = len(pw) * math.log2(pool_size)
 
     return round(entropy, 2)
