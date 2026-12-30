@@ -5,6 +5,13 @@ PassGuard – Python Password Strength Checker
 Project Overview
 PassGuard is a beginner-friendly Python cybersecurity project that evaluates password strength using a set of basic password security rules.
 
+## 🚀 Live Demo
+
+Experience PassGuard, a Python-powered password security tool that evaluates password strength, estimates entropy, checks known data breaches and generates secure passphrases.
+
+🔗 **[Launch PassGuard – Password Strength & Breach Checker](https://password-strength-checker-ycihu5pyiv8e6gesjwebz3.streamlit.app/)**
+
+
 The program checks password length, lowercase letters, uppercase letters, numbers and special characters. It calculates a score, classifies the password and provides recommendations for improvement.
 
 Project Objectives:
